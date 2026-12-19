@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -13,142 +14,584 @@
   --purple:#b69aff;--gold:#ffda8a;--text:#eef4ff;
   --muted:#aab8d6;--line:rgba(137,177,255,.2);
 }
+
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:'Be Vietnam Pro',sans-serif;overflow-x:hidden;
+
+html{
+  scroll-behavior:smooth;
+  width:100%;
+  max-width:100%;
 }
-#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Be Vietnam Pro',sans-serif;
+  overflow-x:hidden;
+  width:100%;
+  max-width:100%;
+}
+
+#stars{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:-3;
+  pointer-events:none;
+}
+
 body:before{
-  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
   background:radial-gradient(ellipse at 15% 20%,#304a9b33,transparent 45%),
   radial-gradient(ellipse at 85% 70%,#743a9b25,transparent 45%);
 }
+
 header{
-  min-height:85vh;display:grid;place-items:center;text-align:center;
-  padding:100px 20px 70px;position:relative;
+  min-height:85vh;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:100px 20px 70px;
+  position:relative;
 }
+
 header:before{
-  content:"";position:absolute;width:450px;height:450px;border-radius:50%;
-  background:#536fff25;filter:blur(90px);z-index:-1;
+  content:"";
+  position:absolute;
+  width:450px;
+  height:450px;
+  border-radius:50%;
+  background:#536fff25;
+  filter:blur(90px);
+  z-index:-1;
   animation:glow 5s infinite alternate;
 }
-@keyframes glow{to{transform:scale(1.3);opacity:.5}}
-.eyebrow{color:var(--blue);letter-spacing:5px;font-size:12px;font-weight:700}
+
+@keyframes glow{
+  to{transform:scale(1.3);opacity:.5}
+}
+
+.eyebrow{
+  color:var(--blue);
+  letter-spacing:5px;
+  font-size:12px;
+  font-weight:700;
+}
+
 h1{
   font:800 clamp(36px,7vw,76px)/1.2 Orbitron,sans-serif;
-  margin:22px 0;text-shadow:0 0 35px #66baff88;
+  margin:22px 0;
+  text-shadow:0 0 35px #66baff88;
 }
+
 .gradient{
   background:linear-gradient(90deg,#7bdcff,#c2a1ff,#ffe19b);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
 }
-header p{max-width:730px;margin:auto;color:#c0cce6;line-height:1.9}
-.hero-buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+
+header p{
+  max-width:730px;
+  margin:auto;
+  color:#c0cce6;
+  line-height:1.9;
+}
+
+.hero-buttons{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:30px;
+}
+
 button,.btn{
-  border:1px solid #8bbaff55;border-radius:28px;padding:12px 20px;
-  color:white;background:linear-gradient(120deg,#315eae,#7446a7);
-  font:600 13px 'Be Vietnam Pro';cursor:pointer;
-  transition:.25s;text-decoration:none;display:inline-block;
+  border:1px solid #8bbaff55;
+  border-radius:28px;
+  padding:12px 20px;
+  color:white;
+  background:linear-gradient(120deg,#315eae,#7446a7);
+  font:600 13px 'Be Vietnam Pro';
+  cursor:pointer;
+  transition:.25s;
+  text-decoration:none;
+  display:inline-block;
 }
-button:hover,.btn:hover{transform:translateY(-3px);box-shadow:0 0 24px #638eff66}
-button.secondary,.btn.secondary{background:#ffffff0c}
+
+button:hover,.btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 0 24px #638eff66;
+}
+
+button.secondary,.btn.secondary{
+  background:#ffffff0c;
+}
+
 nav{
-  position:sticky;top:0;z-index:30;display:flex;justify-content:center;
-  flex-wrap:wrap;gap:6px;padding:12px;background:#050817dd;
-  backdrop-filter:blur(16px);border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:30;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:6px;
+  padding:12px;
+  background:#050817dd;
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
 }
+
 nav a,nav button{
-  color:#d0dcf5;text-decoration:none;padding:10px 14px;
-  border-radius:22px;font-size:12px;background:transparent;border:0;
+  color:#d0dcf5;
+  text-decoration:none;
+  padding:10px 14px;
+  border-radius:22px;
+  font-size:12px;
+  background:transparent;
+  border:0;
 }
-nav a:hover,nav button:hover{background:#283c6a}
-nav .quiz-nav{background:linear-gradient(120deg,#6844a5,#2769b3)}
-section{max-width:1160px;margin:auto;padding:80px 22px}
-.section-head{text-align:center;margin-bottom:32px}
-.section-head small{color:var(--blue);letter-spacing:3px;font-weight:700}
-h2{font:700 clamp(24px,4vw,36px) Orbitron,sans-serif;margin:12px 0}
-.section-head p{color:var(--muted);line-height:1.8}
+
+nav a:hover,nav button:hover{
+  background:#283c6a;
+}
+
+nav .quiz-nav{
+  background:linear-gradient(120deg,#6844a5,#2769b3);
+}
+
+section{
+  max-width:1160px;
+  margin:auto;
+  padding:80px 22px;
+}
+
+.section-head{
+  text-align:center;
+  margin-bottom:32px;
+}
+
+.section-head small{
+  color:var(--blue);
+  letter-spacing:3px;
+  font-weight:700;
+}
+
+h2{
+  font:700 clamp(24px,4vw,36px) Orbitron,sans-serif;
+  margin:12px 0;
+}
+
+.section-head p{
+  color:var(--muted);
+  line-height:1.8;
+}
+
 .panel{
-  background:#101a36dd;border:1px solid var(--line);border-radius:22px;
-  padding:22px;backdrop-filter:blur(12px);box-shadow:0 15px 55px #0004;
+  background:#101a36dd;
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:22px;
+  backdrop-filter:blur(12px);
+  box-shadow:0 15px 55px #0004;
 }
-.tabs,.choice-row{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:18px 0}
-.tabs button.active,.choice-row button.active{background:linear-gradient(120deg,#168bc4,#744db1)}
-.sim-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
-#orbitCanvas,#tideCanvas{width:100%;height:auto;display:block;border-radius:15px}
-#orbitCanvas{background:radial-gradient(ellipse at center,#15244a,#070b1c 75%)}
-#tideCanvas{background:linear-gradient(#0c1736,#102b55)}
-.controls{display:grid;gap:16px;align-content:start}
-label{font-size:13px;color:#d7e4ff}
-input[type=range]{width:100%;accent-color:#78cfff;cursor:pointer}
-.value{color:var(--gold);font-weight:700}
+
+.tabs,.choice-row{
+  display:flex;
+  gap:9px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin:18px 0;
+}
+
+.tabs button.active,.choice-row button.active{
+  background:linear-gradient(120deg,#168bc4,#744db1);
+}
+
+.sim-layout{
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:18px;
+}
+
+#orbitCanvas,#tideCanvas{
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:15px;
+}
+
+#orbitCanvas{
+  background:radial-gradient(ellipse at center,#15244a,#070b1c 75%);
+}
+
+#tideCanvas{
+  background:linear-gradient(#0c1736,#102b55);
+}
+
+.controls{
+  display:grid;
+  gap:16px;
+  align-content:start;
+}
+
+label{
+  font-size:13px;
+  color:#d7e4ff;
+}
+
+input[type=range]{
+  width:100%;
+  accent-color:#78cfff;
+  cursor:pointer;
+}
+
+.value{
+  color:var(--gold);
+  font-weight:700;
+}
+
 .info-box{
-  border:1px solid var(--line);background:#0a1430;
-  padding:15px;border-radius:14px;color:#c5d2ee;
-  line-height:1.85;font-size:13px;
+  border:1px solid var(--line);
+  background:#0a1430;
+  padding:15px;
+  border-radius:14px;
+  color:#c5d2ee;
+  line-height:1.85;
+  font-size:13px;
 }
+
 .info-box strong{color:white}
-.status{color:#a8dfff;font-weight:700;font-size:13px;line-height:1.8}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+
+.status{
+  color:#a8dfff;
+  font-weight:700;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
 .card{
   background:linear-gradient(145deg,#172344,#0b1127);
-  border:1px solid var(--line);border-radius:18px;padding:22px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:22px;
   transition:.3s;
 }
-.card:hover{transform:translateY(-6px);border-color:#8bbaff88}
+
+.card:hover{
+  transform:translateY(-6px);
+  border-color:#8bbaff88;
+}
+
 .card .emoji{font-size:32px}
+
 .card h3{margin:13px 0 8px}
-.card p{color:var(--muted);font-size:13px;line-height:1.85}
-.tag{font-size:11px;color:var(--blue);letter-spacing:2px}
-.tide-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
-.fact-list{padding-left:20px;color:#bdc9e5;line-height:2;font-size:13px}
-.reveal{opacity:0;transform:translateY(22px);transition:.7s}
-.reveal.show{opacity:1;transform:translateY(0)}
-footer{border-top:1px solid var(--line);padding:35px;text-align:center;color:#8392b5;font-size:13px;line-height:2}
+
+.card p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.85;
+}
+
+.tag{
+  font-size:11px;
+  color:var(--blue);
+  letter-spacing:2px;
+}
+
+.tide-layout{
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:18px;
+}
+
+.fact-list{
+  padding-left:20px;
+  color:#bdc9e5;
+  line-height:2;
+  font-size:13px;
+}
+
+.reveal{
+  opacity:0;
+  transform:translateY(22px);
+  transition:.7s;
+}
+
+.reveal.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+footer{
+  border-top:1px solid var(--line);
+  padding:35px;
+  text-align:center;
+  color:#8392b5;
+  font-size:13px;
+  line-height:2;
+}
+
 .meteor{
-  position:fixed;z-index:-1;width:120px;height:2px;
+  position:fixed;
+  z-index:-1;
+  width:120px;
+  height:2px;
   background:linear-gradient(90deg,#fff,transparent);
-  transform:rotate(-35deg);animation:shoot 1.3s linear forwards;
+  transform:rotate(-35deg);
+  animation:shoot 1.3s linear forwards;
   pointer-events:none;
 }
+
 @keyframes shoot{
   from{opacity:0;transform:translate(0,0) rotate(-35deg)}
-  15%{opacity:1}to{opacity:0;transform:translate(-350px,220px) rotate(-35deg)}
+  15%{opacity:1}
+  to{opacity:0;transform:translate(-350px,220px) rotate(-35deg)}
 }
 
 /* QUIZ MODAL */
 .modal{
-  position:fixed;inset:0;z-index:100;background:#020510eF;
-  display:none;place-items:center;padding:16px;backdrop-filter:blur(12px);
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:#020510eF;
+  display:none;
+  place-items:center;
+  padding:16px;
+  backdrop-filter:blur(12px);
 }
-.modal.open{display:grid;animation:fadeIn .25s}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+.modal.open{
+  display:grid;
+  animation:fadeIn .25s;
+}
+
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+
 .quiz-box{
-  width:min(650px,100%);max-height:90vh;overflow:auto;
+  width:min(650px,100%);
+  max-height:90vh;
+  overflow:auto;
   background:linear-gradient(145deg,#17264c,#0a1026);
-  border:1px solid #8bbaff55;border-radius:22px;padding:25px;
+  border:1px solid #8bbaff55;
+  border-radius:22px;
+  padding:25px;
   box-shadow:0 0 70px #526fff35;
 }
-.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.close-btn{background:#ffffff12;padding:8px 13px}
-.quiz-question{font-size:18px;font-weight:700;line-height:1.7;margin:22px 0}
-.answers{display:grid;gap:10px}
-.answers button{text-align:left;background:#1a294c;border-radius:12px}
+
+.quiz-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.close-btn{
+  background:#ffffff12;
+  padding:8px 13px;
+}
+
+.quiz-question{
+  font-size:18px;
+  font-weight:700;
+  line-height:1.7;
+  margin:22px 0;
+}
+
+.answers{
+  display:grid;
+  gap:10px;
+}
+
+.answers button{
+  text-align:left;
+  background:#1a294c;
+  border-radius:12px;
+}
+
 .answers button.correct{background:#17634f}
 .answers button.wrong{background:#7b2d48}
-.answers button:disabled{cursor:default;transform:none}
-#quizFeedback{min-height:45px;color:var(--gold);font-size:13px;line-height:1.7;margin:12px 0}
-.quiz-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-@media(max-width:800px){
-  .sim-layout,.tide-layout{grid-template-columns:1fr}
-  .cards{grid-template-columns:1fr}
-  section{padding:60px 15px}
-  .panel{padding:14px}
+
+.answers button:disabled{
+  cursor:default;
+  transform:none;
 }
+
+#quizFeedback{
+  min-height:45px;
+  color:var(--gold);
+  font-size:13px;
+  line-height:1.7;
+  margin:12px 0;
+}
+
+.quiz-actions{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+/* ===== FIX TRÀN NGANG & RESPONSIVE ===== */
+
+html,body{
+  width:100%;
+  max-width:100%;
+}
+
+body{
+  overflow-x:clip;
+}
+
+img,video,iframe,svg{
+  max-width:100%;
+}
+
+section,
+header,
+footer,
+nav,
+.panel,
+.card,
+.quiz-box,
+.sim-layout > *,
+.tide-layout > *{
+  min-width:0;
+  max-width:100%;
+}
+
+.sim-layout,
+.tide-layout,
+.cards{
+  width:100%;
+  min-width:0;
+}
+
+#orbitCanvas,
+#tideCanvas{
+  width:100%;
+  max-width:100%;
+  height:auto;
+}
+
+button,
+.btn,
+nav a{
+  max-width:100%;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+
+.panel,
+.card,
+.info-box,
+.quiz-box,
+.quiz-question,
+.answers{
+  overflow-wrap:anywhere;
+}
+
+@media(max-width:800px){
+  .sim-layout,.tide-layout{
+    grid-template-columns:1fr;
+  }
+
+  .cards{
+    grid-template-columns:1fr;
+  }
+
+  section{
+    padding:60px 15px;
+  }
+
+  .panel{
+    padding:14px;
+  }
+}
+
+@media(max-width:600px){
+
+  header{
+    padding-left:16px;
+    padding-right:16px;
+  }
+
+  header:before{
+    width:280px;
+    height:280px;
+  }
+
+  .eyebrow{
+    letter-spacing:3px;
+    overflow-wrap:anywhere;
+  }
+
+  nav{
+    padding-left:8px;
+    padding-right:8px;
+  }
+
+  nav a,
+  nav button{
+    padding:9px 10px;
+    font-size:11px;
+  }
+
+  section{
+    padding-left:12px;
+    padding-right:12px;
+  }
+
+  .panel{
+    padding:12px;
+  }
+
+  .quiz-box{
+    width:100%;
+    padding:16px;
+    max-height:88vh;
+  }
+
+  .quiz-top{
+    align-items:flex-start;
+    flex-wrap:wrap;
+  }
+
+  .quiz-question{
+    font-size:16px;
+  }
+
+  .quiz-actions{
+    align-items:flex-start;
+  }
+
+  footer{
+    padding:25px 15px;
+  }
+
+  .hero-buttons{
+    gap:9px;
+  }
+}
+
 </style>
 </head>
+
 <body>
 <canvas id="stars"></canvas>
 
@@ -193,16 +636,20 @@ footer{border-top:1px solid var(--line);padding:35px;text-align:center;color:#83
       <canvas id="orbitCanvas" width="760" height="490"></canvas>
       <p class="status" id="eclipseStatus">Mô hình nhật thực</p>
     </div>
+
     <div class="panel controls">
       <div>
         <label>Vị trí Mặt Trăng: <span class="value" id="angleValue">180°</span></label>
         <input id="angleSlider" type="range" min="0" max="360" value="180">
       </div>
+
       <div class="choice-row">
         <button id="playOrbit">▶ Chạy mô phỏng</button>
         <button class="secondary" id="resetOrbit">↺ Đặt lại</button>
       </div>
+
       <div class="info-box" id="eclipseInfo"></div>
+
       <div class="info-box">
         <strong>Ghi nhớ:</strong> Mặt Trời luôn ở bên trái và Trái Đất ở giữa.
         Nhật thực xảy ra khi Mặt Trăng nằm giữa hai thiên thể này.
@@ -218,28 +665,34 @@ footer{border-top:1px solid var(--line);padding:35px;text-align:center;color:#83
     <h2>Bí ẩn <span class="gradient">thủy triều</span></h2>
     <p>Khám phá tác động của lực hấp dẫn Mặt Trăng và Mặt Trời lên đại dương.</p>
   </div>
+
   <div class="tide-layout">
     <div class="panel">
       <canvas id="tideCanvas" width="720" height="440"></canvas>
       <p class="status" id="tideStatus">Triều cường – biên độ lớn</p>
     </div>
+
     <div class="panel controls">
       <div class="choice-row">
         <button class="active" data-tide="spring">🌊 Triều cường</button>
         <button data-tide="neap">🌊 Triều kém</button>
       </div>
+
       <div class="info-box" id="tideInfo"></div>
+
       <div>
         <label>Góc giữa hướng Mặt Trời và Mặt Trăng</label>
         <input type="range" id="tideAngle" min="0" max="180" value="0">
         <div class="value" id="tideAngleValue">0° – Gần thẳng hàng</div>
       </div>
+
       <div class="info-box">
         <strong>Thủy triều là gì?</strong><br>
         Là hiện tượng mực nước biển dâng lên và hạ xuống theo chu kỳ.
         Nguyên nhân chủ yếu là lực hấp dẫn của Mặt Trăng và Mặt Trời
         kết hợp với chuyển động của hệ Trái Đất – Mặt Trăng.
       </div>
+
       <ul class="fact-list">
         <li>Triều cường: biên độ thủy triều lớn.</li>
         <li>Triều kém: biên độ thủy triều nhỏ.</li>
@@ -255,13 +708,49 @@ footer{border-top:1px solid var(--line);padding:35px;text-align:center;color:#83
     <h2>Khám phá những điều <span class="gradient">kỳ diệu</span></h2>
     <p>Những kiến thức cơ bản về các thiên thể và hiện tượng tự nhiên.</p>
   </div>
+
   <div class="cards">
-    <article class="card"><div class="emoji">☀️</div><div class="tag">THE STAR</div><h3>Mặt Trời</h3><p>Mặt Trời là ngôi sao ở trung tâm hệ Mặt Trời. Năng lượng ánh sáng và nhiệt của nó là điều kiện quan trọng duy trì sự sống trên Trái Đất.</p></article>
-    <article class="card"><div class="emoji">🌍</div><div class="tag">OUR HOME</div><h3>Trái Đất</h3><p>Trái Đất là hành tinh thứ ba tính từ Mặt Trời và là nơi duy nhất hiện nay được xác nhận có sự sống.</p></article>
-    <article class="card"><div class="emoji">🌙</div><div class="tag">NATURAL SATELLITE</div><h3>Mặt Trăng</h3><p>Mặt Trăng là vệ tinh tự nhiên của Trái Đất. Nó vừa phản chiếu ánh sáng Mặt Trời, vừa góp phần tạo ra thủy triều.</p></article>
-    <article class="card"><div class="emoji">🌘</div><div class="tag">SOLAR ECLIPSE</div><h3>Nhật thực</h3><p>Xảy ra khi Mặt Trăng nằm giữa Mặt Trời và Trái Đất, che khuất một phần hoặc toàn bộ Mặt Trời đối với người quan sát ở một số khu vực.</p></article>
-    <article class="card"><div class="emoji">🌕</div><div class="tag">LUNAR ECLIPSE</div><h3>Nguyệt thực</h3><p>Xảy ra khi Trái Đất nằm giữa Mặt Trời và Mặt Trăng. Nguyệt thực có thể là nửa tối, một phần hoặc toàn phần.</p></article>
-    <article class="card"><div class="emoji">🌊</div><div class="tag">OCEAN TIDES</div><h3>Thủy triều</h3><p>Sự dâng lên và hạ xuống tuần hoàn của mực nước biển do tác động hấp dẫn chủ yếu từ Mặt Trăng và Mặt Trời.</p></article>
+    <article class="card">
+      <div class="emoji">☀️</div>
+      <div class="tag">THE STAR</div>
+      <h3>Mặt Trời</h3>
+      <p>Mặt Trời là ngôi sao ở trung tâm hệ Mặt Trời. Năng lượng ánh sáng và nhiệt của nó là điều kiện quan trọng duy trì sự sống trên Trái Đất.</p>
+    </article>
+
+    <article class="card">
+      <div class="emoji">🌍</div>
+      <div class="tag">OUR HOME</div>
+      <h3>Trái Đất</h3>
+      <p>Trái Đất là hành tinh thứ ba tính từ Mặt Trời và là nơi duy nhất hiện nay được xác nhận có sự sống.</p>
+    </article>
+
+    <article class="card">
+      <div class="emoji">🌙</div>
+      <div class="tag">NATURAL SATELLITE</div>
+      <h3>Mặt Trăng</h3>
+      <p>Mặt Trăng là vệ tinh tự nhiên của Trái Đất. Nó vừa phản chiếu ánh sáng Mặt Trời, vừa góp phần tạo ra thủy triều.</p>
+    </article>
+
+    <article class="card">
+      <div class="emoji">🌘</div>
+      <div class="tag">SOLAR ECLIPSE</div>
+      <h3>Nhật thực</h3>
+      <p>Xảy ra khi Mặt Trăng nằm giữa Mặt Trời và Trái Đất, che khuất một phần hoặc toàn bộ Mặt Trời đối với người quan sát ở một số khu vực.</p>
+    </article>
+
+    <article class="card">
+      <div class="emoji">🌕</div>
+      <div class="tag">LUNAR ECLIPSE</div>
+      <h3>Nguyệt thực</h3>
+      <p>Xảy ra khi Trái Đất nằm giữa Mặt Trời và Mặt Trăng. Nguyệt thực có thể là nửa tối, một phần hoặc toàn phần.</p>
+    </article>
+
+    <article class="card">
+      <div class="emoji">🌊</div>
+      <div class="tag">OCEAN TIDES</div>
+      <h3>Thủy triều</h3>
+      <p>Sự dâng lên và hạ xuống tuần hoàn của mực nước biển do tác động hấp dẫn chủ yếu từ Mặt Trăng và Mặt Trời.</p>
+    </article>
   </div>
 </section>
 
@@ -281,10 +770,12 @@ footer{border-top:1px solid var(--line);padding:35px;text-align:center;color:#83
       </div>
       <button class="close-btn" id="closeQuiz">✕ Đóng</button>
     </div>
+
     <div class="status" id="quizCount">CÂU HỎI 1 / 7</div>
     <div class="quiz-question" id="quizQuestion"></div>
     <div class="answers" id="quizAnswers"></div>
     <div id="quizFeedback"></div>
+
     <div class="quiz-actions">
       <div class="status" id="quizScore">Điểm: 0</div>
       <button id="nextQuestion">Câu tiếp theo →</button>
@@ -297,38 +788,59 @@ footer{border-top:1px solid var(--line);padding:35px;text-align:center;color:#83
 const starCanvas=document.getElementById('stars');
 const sctx=starCanvas.getContext('2d');
 let stars=[];
+
 function resizeStars(){
   starCanvas.width=innerWidth*devicePixelRatio;
   starCanvas.height=innerHeight*devicePixelRatio;
   sctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+
   stars=Array.from({length:Math.min(180,Math.floor(innerWidth/6))},()=>({
-    x:Math.random()*innerWidth,y:Math.random()*innerHeight,
-    r:Math.random()*1.5+.3,a:Math.random()*6,s:Math.random()*.02+.005
+    x:Math.random()*innerWidth,
+    y:Math.random()*innerHeight,
+    r:Math.random()*1.5+.3,
+    a:Math.random()*6,
+    s:Math.random()*.02+.005
   }));
 }
+
 function drawStars(){
   sctx.clearRect(0,0,innerWidth,innerHeight);
+
   stars.forEach(s=>{
     s.a+=s.s;
     sctx.fillStyle=`rgba(210,230,255,${.25+Math.abs(Math.sin(s.a))*.75})`;
-    sctx.beginPath();sctx.arc(s.x,s.y,s.r,0,Math.PI*2);sctx.fill();
+    sctx.beginPath();
+    sctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    sctx.fill();
   });
+
   requestAnimationFrame(drawStars);
 }
-addEventListener('resize',resizeStars);resizeStars();drawStars();
+
+addEventListener('resize',resizeStars);
+resizeStars();
+drawStars();
 
 function shootingStar(){
-  const m=document.createElement('div');m.className='meteor';
+  const m=document.createElement('div');
+  m.className='meteor';
   m.style.left=(Math.random()*innerWidth+100)+'px';
   m.style.top=(Math.random()*innerHeight*.6)+'px';
-  document.body.appendChild(m);setTimeout(()=>m.remove(),1400);
+  document.body.appendChild(m);
+  setTimeout(()=>m.remove(),1400);
 }
-setInterval(()=>{if(Math.random()>.25)shootingStar()},2600);
+
+setInterval(()=>{
+  if(Math.random()>.25)shootingStar()
+},2600);
 
 // ===== HIỆN NỘI DUNG KHI CUỘN =====
 const observer=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')});
+  entries.forEach(e=>{
+    if(e.isIntersecting)e.target.classList.add('show')
+  });
 },{threshold:.12});
+
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 
 // ===== MÔ HÌNH NHẬT THỰC / NGUYỆT THỰC =====
@@ -336,20 +848,31 @@ const oc=document.getElementById('orbitCanvas');
 const octx=oc.getContext('2d');
 const slider=document.getElementById('angleSlider');
 const cx=380,cy=245,orbitRX=245,orbitRY=145;
+
 let angle=180,mode='solar',running=false;
 
 function circle(ctx,x,y,r,color,glow=0){
-  ctx.save();ctx.shadowBlur=glow;ctx.shadowColor=color;
-  ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.restore();
+  ctx.save();
+  ctx.shadowBlur=glow;
+  ctx.shadowColor=color;
+  ctx.fillStyle=color;
+  ctx.beginPath();
+  ctx.arc(x,y,r,0,Math.PI*2);
+  ctx.fill();
+  ctx.restore();
 }
+
 function drawOrbit(){
   octx.clearRect(0,0,760,490);
 
   // Quỹ đạo cong
-  octx.strokeStyle='rgba(130,170,255,.4)';octx.lineWidth=2;
-  octx.setLineDash([7,8]);octx.beginPath();
+  octx.strokeStyle='rgba(130,170,255,.4)';
+  octx.lineWidth=2;
+  octx.setLineDash([7,8]);
+  octx.beginPath();
   octx.ellipse(cx,cy,orbitRX,orbitRY,0,0,Math.PI*2);
-  octx.stroke();octx.setLineDash([]);
+  octx.stroke();
+  octx.setLineDash([]);
 
   const sunX=80,earthX=380;
   const rad=angle*Math.PI/180;
@@ -360,6 +883,7 @@ function drawOrbit(){
   if(mode==='lunar'){
     const dx=mx-earthX,dy=my-cy;
     const behind=dx>0;
+
     if(behind){
       // Bóng nửa tối
       octx.fillStyle='rgba(105,105,160,.17)';
@@ -368,7 +892,8 @@ function drawOrbit(){
       octx.lineTo(760,cy-105);
       octx.lineTo(760,cy+105);
       octx.lineTo(earthX+24,cy+25);
-      octx.closePath();octx.fill();
+      octx.closePath();
+      octx.fill();
 
       // Bóng tối (umbra)
       octx.fillStyle='rgba(5,8,25,.65)';
@@ -377,32 +902,44 @@ function drawOrbit(){
       octx.lineTo(760,cy-55);
       octx.lineTo(760,cy+55);
       octx.lineTo(earthX+24,cy+19);
-      octx.closePath();octx.fill();
+      octx.closePath();
+      octx.fill();
     }
   }
 
   // Ánh sáng Mặt Trời luôn đi từ trái sang phải
   octx.save();
-  octx.strokeStyle='rgba(255,220,130,.18)';octx.lineWidth=2;
+  octx.strokeStyle='rgba(255,220,130,.18)';
+  octx.lineWidth=2;
   octx.setLineDash([8,9]);
+
   for(let y of [-32,0,32]){
-    octx.beginPath();octx.moveTo(sunX+40,cy+y);octx.lineTo(730,cy+y);octx.stroke();
+    octx.beginPath();
+    octx.moveTo(sunX+40,cy+y);
+    octx.lineTo(730,cy+y);
+    octx.stroke();
   }
+
   octx.restore();
 
   // Bóng Mặt Trăng khi nhật thực
   if(mode==='solar' && mx<earthX){
     octx.fillStyle='rgba(5,8,20,.6)';
-    octx.beginPath();octx.moveTo(mx+12,my-7);
+    octx.beginPath();
+    octx.moveTo(mx+12,my-7);
     octx.lineTo(earthX-23,cy-23);
     octx.lineTo(earthX-23,cy+23);
-    octx.closePath();octx.fill();
+    octx.closePath();
+    octx.fill();
   }
 
   // Mặt Trời luôn bên trái
   circle(octx,sunX,cy,38,'#ffca61',35);
+
   // Tia sáng
-  octx.strokeStyle='#ffdc83';octx.lineWidth=2;
+  octx.strokeStyle='#ffdc83';
+  octx.lineWidth=2;
+
   for(let i=0;i<12;i++){
     const a=i*Math.PI/6;
     octx.beginPath();
@@ -413,21 +950,31 @@ function drawOrbit(){
 
   // Trái Đất ở giữa
   circle(octx,earthX,cy,24,'#3297ff',24);
+
   octx.fillStyle='#54d69b';
-  octx.beginPath();octx.ellipse(earthX-6,cy-5,8,5,-.5,0,Math.PI*2);octx.fill();
-  octx.beginPath();octx.ellipse(earthX+8,cy+7,6,9,.4,0,Math.PI*2);octx.fill();
+  octx.beginPath();
+  octx.ellipse(earthX-6,cy-5,8,5,-.5,0,Math.PI*2);
+  octx.fill();
+
+  octx.beginPath();
+  octx.ellipse(earthX+8,cy+7,6,9,.4,0,Math.PI*2);
+  octx.fill();
 
   // Mặt Trăng
   circle(octx,mx,my,12,'#dce5f8',15);
 
   // Nếu nguyệt thực: tô phần Mặt Trăng đi vào bóng tối/nửa tối
   const diffMoon=Math.abs(my-cy);
+
   if(mode==='lunar' && mx>earthX){
     const umbraEdge=19+(mx-earthX)*.12;
     const penumbraEdge=25+(mx-earthX)*.28;
+
     if(diffMoon<penumbraEdge){
       octx.save();
-      octx.beginPath();octx.arc(mx,my,11,0,Math.PI*2);octx.clip();
+      octx.beginPath();
+      octx.arc(mx,my,11,0,Math.PI*2);
+      octx.clip();
       octx.fillStyle=diffMoon<umbraEdge?'#79536c':'#aaa0b5';
       octx.fillRect(mx-12,my-12,24,24);
       octx.restore();
@@ -435,13 +982,21 @@ function drawOrbit(){
   }
 
   // Nhãn
-  octx.font='15px Be Vietnam Pro';octx.textAlign='center';
-  octx.fillStyle='#ffe1a0';octx.fillText('MẶT TRỜI',sunX,cy+70);
-  octx.fillStyle='#9ed6ff';octx.fillText('TRÁI ĐẤT',earthX,cy+55);
-  octx.fillStyle='#e7edff';octx.fillText('MẶT TRĂNG',mx,my-22);
+  octx.font='15px Be Vietnam Pro';
+  octx.textAlign='center';
+
+  octx.fillStyle='#ffe1a0';
+  octx.fillText('MẶT TRỜI',sunX,cy+70);
+
+  octx.fillStyle='#9ed6ff';
+  octx.fillText('TRÁI ĐẤT',earthX,cy+55);
+
+  octx.fillStyle='#e7edff';
+  octx.fillText('MẶT TRĂNG',mx,my-22);
 
   // Đường định hướng
-  octx.font='12px Be Vietnam Pro';octx.textAlign='left';
+  octx.font='12px Be Vietnam Pro';
+  octx.textAlign='left';
   octx.fillStyle='#9eaccd';
   octx.fillText('Ánh sáng Mặt Trời  →',18,28);
 
@@ -452,6 +1007,7 @@ function drawOrbit(){
 
   if(mode==='solar'){
     const isAligned=diff<9;
+
     if(isAligned){
       status.textContent='☀️ Vị trí có thể xảy ra nhật thực';
       info.innerHTML='<strong>Nhật thực</strong><br>Mặt Trăng nằm giữa Mặt Trời và Trái Đất. Nếu ba thiên thể thẳng hàng đủ chính xác, Mặt Trăng sẽ che khuất một phần hoặc toàn bộ Mặt Trời đối với người quan sát ở một số khu vực trên Trái Đất.';
@@ -491,6 +1047,7 @@ function drawOrbit(){
         colorStatus='🌕 NGUYỆT THỰC TOÀN PHẦN';
       }
     }
+
     status.textContent=colorStatus;
     info.innerHTML='<strong>'+stage+'</strong><br>'+explanation+
       '<br><br><strong>Ba giai đoạn cần nhớ:</strong><br>'+
@@ -503,7 +1060,10 @@ function drawOrbit(){
   slider.value=angle;
 }
 
-slider.addEventListener('input',e=>{angle=+e.target.value;drawOrbit()});
+slider.addEventListener('input',e=>{
+  angle=+e.target.value;
+  drawOrbit();
+});
 
 document.querySelectorAll('[data-mode]').forEach(b=>{
   b.addEventListener('click',()=>{
@@ -514,24 +1074,34 @@ document.querySelectorAll('[data-mode]').forEach(b=>{
     drawOrbit();
   });
 });
+
 document.getElementById('playOrbit').onclick=()=>{
   running=!running;
   document.getElementById('playOrbit').textContent=running?'Ⅱ Tạm dừng':'▶ Chạy mô phỏng';
 };
+
 document.getElementById('resetOrbit').onclick=()=>{
-  running=false;angle=mode==='solar'?180:0;
+  running=false;
+  angle=mode==='solar'?180:0;
   document.getElementById('playOrbit').textContent='▶ Chạy mô phỏng';
   drawOrbit();
 };
+
 function orbitLoop(){
-  if(running){angle=(angle+.35)%360;drawOrbit()}
+  if(running){
+    angle=(angle+.35)%360;
+    drawOrbit();
+  }
   requestAnimationFrame(orbitLoop);
 }
-drawOrbit();orbitLoop();
+
+drawOrbit();
+orbitLoop();
 
 // ===== MÔ PHỎNG THỦY TRIỀU =====
 const tc=document.getElementById('tideCanvas');
 const tctx=tc.getContext('2d');
+
 let tideMode='spring',tideAngle=0,tideTime=0;
 
 function drawTide(){
@@ -545,39 +1115,74 @@ function drawTide(){
 
   // Mặt Trời
   circle(tctx,80,100,34,'#ffc75e',30);
-  tctx.fillStyle='#ffe5a5';tctx.font='15px Be Vietnam Pro';
-  tctx.textAlign='center';tctx.fillText('MẶT TRỜI',80,155);
+  tctx.fillStyle='#ffe5a5';
+  tctx.font='15px Be Vietnam Pro';
+  tctx.textAlign='center';
+  tctx.fillText('MẶT TRỜI',80,155);
 
   // Biến dạng thủy triều minh họa
   const strength=tideMode==='spring'?1:.55;
   const ry=53+35*strength+Math.sin(tideTime)*3;
-  tctx.save();tctx.translate(cx,cy);
+
+  tctx.save();
+  tctx.translate(cx,cy);
+
   const grd=tctx.createLinearGradient(0,-100,0,100);
-  grd.addColorStop(0,'#49baff');grd.addColorStop(1,'#12508f');
-  tctx.fillStyle=grd;tctx.shadowBlur=22;tctx.shadowColor='#399cff';
-  tctx.beginPath();tctx.ellipse(0,0,130,ry,0,0,Math.PI*2);tctx.fill();
-  tctx.shadowBlur=0;tctx.fillStyle='#55ce9c';
-  tctx.beginPath();tctx.ellipse(-40,-15,32,17,-.4,0,Math.PI*2);tctx.fill();
-  tctx.beginPath();tctx.ellipse(42,20,25,12,.5,0,Math.PI*2);tctx.fill();
-  tctx.strokeStyle='rgba(155,220,255,.75)';tctx.lineWidth=3;
-  tctx.beginPath();tctx.ellipse(0,0,140,ry+14,0,0,Math.PI*2);tctx.stroke();
+  grd.addColorStop(0,'#49baff');
+  grd.addColorStop(1,'#12508f');
+
+  tctx.fillStyle=grd;
+  tctx.shadowBlur=22;
+  tctx.shadowColor='#399cff';
+
+  tctx.beginPath();
+  tctx.ellipse(0,0,130,ry,0,0,Math.PI*2);
+  tctx.fill();
+
+  tctx.shadowBlur=0;
+  tctx.fillStyle='#55ce9c';
+
+  tctx.beginPath();
+  tctx.ellipse(-40,-15,32,17,-.4,0,Math.PI*2);
+  tctx.fill();
+
+  tctx.beginPath();
+  tctx.ellipse(42,20,25,12,.5,0,Math.PI*2);
+  tctx.fill();
+
+  tctx.strokeStyle='rgba(155,220,255,.75)';
+  tctx.lineWidth=3;
+  tctx.beginPath();
+  tctx.ellipse(0,0,140,ry+14,0,0,Math.PI*2);
+  tctx.stroke();
+
   tctx.restore();
 
-  tctx.fillStyle='#e7f2ff';tctx.fillText('TRÁI ĐẤT',cx,cy+115);
+  tctx.fillStyle='#e7f2ff';
+  tctx.fillText('TRÁI ĐẤT',cx,cy+115);
 
   // Mặt Trăng thay đổi theo góc
   const a=tideAngle*Math.PI/180;
   const mx=cx+260*Math.cos(a),my=cy-130*Math.sin(a);
+
   circle(tctx,mx,my,22,'#dce5f7',20);
-  tctx.fillStyle='#e8edff';tctx.fillText('MẶT TRĂNG',mx,my-34);
+
+  tctx.fillStyle='#e8edff';
+  tctx.fillText('MẶT TRĂNG',mx,my-34);
 
   tctx.strokeStyle='rgba(255,255,255,.45)';
-  tctx.setLineDash([6,6]);tctx.beginPath();
-  tctx.moveTo(cx,cy);tctx.lineTo(mx,my);tctx.stroke();tctx.setLineDash([]);
+  tctx.setLineDash([6,6]);
+  tctx.beginPath();
+  tctx.moveTo(cx,cy);
+  tctx.lineTo(mx,my);
+  tctx.stroke();
+  tctx.setLineDash([]);
 
-  tctx.textAlign='left';tctx.font='13px Be Vietnam Pro';
+  tctx.textAlign='left';
+  tctx.font='13px Be Vietnam Pro';
   tctx.fillStyle='#bcd9ff';
   tctx.fillText('Mô hình minh họa biến dạng thủy triều',18,410);
+
   tctx.fillStyle='#ffe0a0';
   tctx.fillText(tideMode==='spring'?'Biên độ lớn':'Biên độ nhỏ',18,385);
 
@@ -585,78 +1190,116 @@ function drawTide(){
     ?'🌊 TRIỀU CƯỜNG – Biên độ thủy triều lớn'
     :'🌊 TRIỀU KÉM – Biên độ thủy triều nhỏ';
 }
+
 function setTideMode(mode){
   tideMode=mode;
+
   document.querySelectorAll('[data-tide]').forEach(b=>
     b.classList.toggle('active',b.dataset.tide===mode));
+
   document.getElementById('tideInfo').innerHTML=mode==='spring'
   ?'<strong>Triều cường</strong><br>Khi Mặt Trời, Trái Đất và Mặt Trăng gần nằm trên một đường thẳng, tác động gây thủy triều của Mặt Trời và Mặt Trăng kết hợp làm biên độ thủy triều lớn hơn. Thường xuất hiện vào kỳ trăng non và trăng tròn.'
   :'<strong>Triều kém</strong><br>Khi hướng Mặt Trời và Mặt Trăng nhìn từ Trái Đất gần vuông góc nhau, tác động gây thủy triều phần nào triệt tiêu nhau, khiến biên độ thủy triều nhỏ hơn. Thường xuất hiện vào các kỳ trăng bán nguyệt.';
+
   drawTide();
 }
+
 document.querySelectorAll('[data-tide]').forEach(b=>
   b.addEventListener('click',()=>setTideMode(b.dataset.tide)));
 
 document.getElementById('tideAngle').addEventListener('input',e=>{
   tideAngle=+e.target.value;
+
   document.getElementById('tideAngleValue').textContent=
     tideAngle===0?'0° – Gần thẳng hàng':
     tideAngle===90?'90° – Gần vuông góc':tideAngle+'°';
+
   setTideMode(tideAngle>55&&tideAngle<125?'neap':'spring');
 });
+
 function tideLoop(){
-  tideTime+=.025;drawTide();requestAnimationFrame(tideLoop);
+  tideTime+=.025;
+  drawTide();
+  requestAnimationFrame(tideLoop);
 }
-setTideMode('spring');tideLoop();
+
+setTideMode('spring');
+tideLoop();
 
 // ===== TRẮC NGHIỆM TRONG CỬA SỔ RIÊNG =====
 const questions=[
- {q:'Trong hiện tượng nhật thực, thiên thể nào nằm giữa Mặt Trời và Trái Đất?',a:['Mặt Trăng','Sao Hỏa','Sao Kim','Sao Mộc'],c:0,e:'Mặt Trăng nằm giữa Mặt Trời và Trái Đất.'},
- {q:'Trong hiện tượng nguyệt thực, thiên thể nào nằm giữa Mặt Trời và Mặt Trăng?',a:['Sao Thủy','Trái Đất','Sao Kim','Sao Hỏa'],c:1,e:'Trái Đất nằm giữa Mặt Trời và Mặt Trăng.'},
- {q:'Nguyệt thực một phần là hiện tượng gì?',a:['Toàn bộ Mặt Trăng tối đi','Một phần Mặt Trăng đi vào vùng bóng tối của Trái Đất','Mặt Trăng biến mất','Mặt Trời bị Mặt Trăng che khuất'],c:1,e:'Chỉ một phần đĩa Mặt Trăng đi vào vùng bóng tối của Trái Đất.'},
- {q:'Nguyệt thực toàn phần xảy ra khi nào?',a:['Mặt Trăng đi vào vùng nửa tối','Một phần Mặt Trăng vào bóng tối','Toàn bộ Mặt Trăng đi vào vùng bóng tối','Mặt Trăng nằm giữa Mặt Trời và Trái Đất'],c:2,e:'Toàn bộ Mặt Trăng đi vào vùng bóng tối của Trái Đất.'},
- {q:'Nguyệt thực nửa tối có đặc điểm nào?',a:['Mặt Trăng tối đi nhẹ','Mặt Trăng chuyển màu xanh','Mặt Trăng biến mất hoàn toàn','Mặt Trời bị che khuất'],c:0,e:'Mặt Trăng chỉ đi qua vùng nửa tối nên độ sáng giảm nhẹ.'},
- {q:'Thiên thể nào có ảnh hưởng lớn nhất đến thủy triều trên Trái Đất?',a:['Sao Mộc','Mặt Trời','Mặt Trăng','Sao Kim'],c:2,e:'Mặt Trăng ở gần Trái Đất nên có ảnh hưởng thủy triều lớn hơn.'},
- {q:'Triều cường thường xảy ra khi nào?',a:['Mặt Trời và Mặt Trăng gần thẳng hàng','Hai thiên thể gần vuông góc','Không có Mặt Trăng','Chỉ vào ban ngày'],c:0,e:'Triều cường thường xảy ra vào kỳ trăng non và trăng tròn.'}
+  {q:'Trong hiện tượng nhật thực, thiên thể nào nằm giữa Mặt Trời và Trái Đất?',a:['Mặt Trăng','Sao Hỏa','Sao Kim','Sao Mộc'],c:0,e:'Mặt Trăng nằm giữa Mặt Trời và Trái Đất.'},
+  {q:'Trong hiện tượng nguyệt thực, thiên thể nào nằm giữa Mặt Trời và Mặt Trăng?',a:['Sao Thủy','Trái Đất','Sao Kim','Sao Hỏa'],c:1,e:'Trái Đất nằm giữa Mặt Trời và Mặt Trăng.'},
+  {q:'Nguyệt thực một phần là hiện tượng gì?',a:['Toàn bộ Mặt Trăng tối đi','Một phần Mặt Trăng đi vào vùng bóng tối của Trái Đất','Mặt Trăng biến mất','Mặt Trời bị Mặt Trăng che khuất'],c:1,e:'Chỉ một phần đĩa Mặt Trăng đi vào vùng bóng tối của Trái Đất.'},
+  {q:'Nguyệt thực toàn phần xảy ra khi nào?',a:['Mặt Trăng đi vào vùng nửa tối','Một phần Mặt Trăng vào bóng tối','Toàn bộ Mặt Trăng đi vào vùng bóng tối','Mặt Trăng nằm giữa Mặt Trời và Trái Đất'],c:2,e:'Toàn bộ Mặt Trăng đi vào vùng bóng tối của Trái Đất.'},
+  {q:'Nguyệt thực nửa tối có đặc điểm nào?',a:['Mặt Trăng tối đi nhẹ','Mặt Trăng chuyển màu xanh','Mặt Trăng biến mất hoàn toàn','Mặt Trời bị che khuất'],c:0,e:'Mặt Trăng chỉ đi qua vùng nửa tối nên độ sáng giảm nhẹ.'},
+  {q:'Thiên thể nào có ảnh hưởng lớn nhất đến thủy triều trên Trái Đất?',a:['Sao Mộc','Mặt Trời','Mặt Trăng','Sao Kim'],c:2,e:'Mặt Trăng ở gần Trái Đất nên có ảnh hưởng thủy triều lớn hơn.'},
+  {q:'Triều cường thường xảy ra khi nào?',a:['Mặt Trời và Mặt Trăng gần thẳng hàng','Hai thiên thể gần vuông góc','Không có Mặt Trăng','Chỉ vào ban ngày'],c:0,e:'Triều cường thường xảy ra vào kỳ trăng non và trăng tròn.'}
 ];
+
 let qi=0,score=0,answered=false,quizFinished=false;
 const modal=document.getElementById('quizModal');
+
 function openQuiz(){
   modal.classList.add('open');
-  qi=0;score=0;quizFinished=false;showQuestion();
+  qi=0;
+  score=0;
+  quizFinished=false;
+  showQuestion();
 }
-function closeQuiz(){modal.classList.remove('open')}
+
+function closeQuiz(){
+  modal.classList.remove('open');
+}
+
 document.getElementById('openQuizNav').onclick=openQuiz;
 document.getElementById('openQuizHero').onclick=openQuiz;
 document.getElementById('closeQuiz').onclick=closeQuiz;
-modal.addEventListener('click',e=>{if(e.target===modal)closeQuiz()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeQuiz()});
+
+modal.addEventListener('click',e=>{
+  if(e.target===modal)closeQuiz()
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeQuiz()
+});
 
 function showQuestion(){
-  answered=false;quizFinished=false;
+  answered=false;
+  quizFinished=false;
+
   const q=questions[qi];
+
   document.getElementById('quizCount').textContent=
     `CÂU HỎI ${qi+1} / ${questions.length}`;
+
   document.getElementById('quizQuestion').textContent=q.q;
   document.getElementById('quizAnswers').innerHTML='';
   document.getElementById('quizFeedback').textContent='';
+
   document.getElementById('quizScore').textContent=`Điểm: ${score}/${questions.length}`;
+
   q.a.forEach((answer,i)=>{
     const b=document.createElement('button');
     b.textContent=String.fromCharCode(65+i)+'. '+answer;
     b.onclick=()=>chooseAnswer(i,b);
     document.getElementById('quizAnswers').appendChild(b);
   });
+
   document.getElementById('nextQuestion').textContent='Câu tiếp theo →';
 }
+
 function chooseAnswer(i,button){
   if(answered)return;
+
   answered=true;
   const q=questions[qi];
+
   [...document.getElementById('quizAnswers').children].forEach((b,j)=>{
     b.disabled=true;
     if(j===q.c)b.classList.add('correct');
   });
+
   if(i===q.c){
     score++;
     document.getElementById('quizFeedback').textContent='✓ Chính xác! '+q.e;
@@ -664,35 +1307,46 @@ function chooseAnswer(i,button){
     button.classList.add('wrong');
     document.getElementById('quizFeedback').textContent='Chưa chính xác. '+q.e;
   }
+
   document.getElementById('quizScore').textContent=`Điểm: ${score}/${questions.length}`;
+
   if(qi===questions.length-1)
     document.getElementById('nextQuestion').textContent='Xem kết quả';
 }
+
 document.getElementById('nextQuestion').onclick=()=>{
   if(quizFinished){
-    openQuiz();return;
+    openQuiz();
+    return;
   }
+
   if(!answered){
     document.getElementById('quizFeedback').textContent='Hãy chọn một đáp án trước nhé!';
     return;
   }
+
   if(qi<questions.length-1){
-    qi++;showQuestion();
+    qi++;
+    showQuestion();
   }else{
     quizFinished=true;
+
     document.getElementById('quizCount').textContent='HOÀN THÀNH THỬ THÁCH';
+
     document.getElementById('quizQuestion').textContent=
       `Bạn trả lời đúng ${score}/${questions.length} câu!`;
+
     document.getElementById('quizAnswers').innerHTML='';
+
     document.getElementById('quizFeedback').textContent=
       score===questions.length?'Tuyệt vời! Bạn đã chinh phục toàn bộ câu hỏi.':
       score>=4?'Làm tốt lắm! Hãy tiếp tục khám phá vũ trụ nhé.':
       'Hãy xem lại phần kiến thức và thử lại nhé!';
+
     document.getElementById('nextQuestion').textContent='Chơi lại ↻';
   }
 };
+
 </script>
 </body>
 </html>
-
-
